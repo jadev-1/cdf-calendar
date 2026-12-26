@@ -1,18 +1,21 @@
-CDF Calendar — versión inicial
-================================
+CDF Calendar v2.0
 
-Incluye:
-- Calendario mensual navegable.
-- Día del mes y día consecutivo del año.
-- Detección automática de años bisiestos.
-- Selección de fechas.
-- Diseño oscuro azul adaptable a móviles.
-- Caché para funcionamiento sin conexión después de la primera carga.
+Archivos:
+- index.html: aplicación web.
+- manifest.webmanifest: configuración instalable (PWA).
+- sw.js: caché para uso sin conexión.
+- icon.svg: icono.
+- LEEME.txt: estas instrucciones.
 
-Instalación como aplicación Android (PWA):
-1. Publica el contenido de esta carpeta en un alojamiento HTTPS estático.
-2. Abre la dirección publicada en Chrome en tu Android.
-3. Abre el menú ⋮ y elige "Instalar aplicación" o "Añadir a pantalla principal".
+Publicación:
+Sube estos archivos a la raíz del repositorio GitHub y activa GitHub Pages desde la rama main y la carpeta /(root).
 
-Nota: abrir index.html directamente como archivo permite probarlo, pero la instalación PWA
-y el funcionamiento offline completo requieren servirlo desde HTTPS o localhost.
+Funciones v2:
+- Selector de año y navegación de meses.
+- Doble numeración mensual/anual.
+- Cálculo de años bisiestos.
+- Fechas festivas colombianas y Día de las Velitas (7 de diciembre).
+- Notas por fecha guardadas localmente en el dispositivo.
+
+Importante:
+Las notas se guardan en el almacenamiento local del navegador/dispositivo. Si borras los datos del navegador o cambias de dispositivo, pueden perderse. Los festivos se calculan automáticamente; revisa calendarios oficiales para cambios excepcionales.
