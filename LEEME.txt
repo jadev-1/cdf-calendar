@@ -1,0 +1,18 @@
+CDF Calendar — versión inicial
+================================
+
+Incluye:
+- Calendario mensual navegable.
+- Día del mes y día consecutivo del año.
+- Detección automática de años bisiestos.
+- Selección de fechas.
+- Diseño oscuro azul adaptable a móviles.
+- Caché para funcionamiento sin conexión después de la primera carga.
+
+Instalación como aplicación Android (PWA):
+1. Publica el contenido de esta carpeta en un alojamiento HTTPS estático.
+2. Abre la dirección publicada en Chrome en tu Android.
+3. Abre el menú ⋮ y elige "Instalar aplicación" o "Añadir a pantalla principal".
+
+Nota: abrir index.html directamente como archivo permite probarlo, pero la instalación PWA
+y el funcionamiento offline completo requieren servirlo desde HTTPS o localhost.

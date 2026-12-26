@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="CDF Calendar: calendario de doble fecha, día del mes y día del año.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>CDF Calendar</title>
+  <style>
+    :root{color-scheme:dark;--bg:#06111f;--panel:#0d2035;--panel2:#102943;--line:#1d3a59;--text:#edf6ff;--muted:#91a9c2;--blue:#55b7ff;--blue2:#1677c8;--today:#164d7b}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at top,#102c49 0,#06111f 55%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    main{max-width:760px;margin:auto;padding:20px 16px 36px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+    .brand{font-weight:800;letter-spacing:.08em}.brand span{color:var(--blue)}
+    .sub{font-size:12px;color:var(--muted);margin-top:3px}
+    .year-card,.calendar-card,.detail{background:linear-gradient(145deg,#102943,#0a1b2d);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 12px 35px #0003}
+    .yearline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    h1{font-size:38px;margin:0;letter-spacing:-.04em}.pill{border:1px solid #245783;background:#102f4d;color:#9bd5ff;padding:7px 10px;border-radius:99px;font-size:12px;white-space:nowrap}
+    .controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0}
+    button,select{background:#102943;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font:inherit}
+    button{cursor:pointer}button:active{transform:scale(.98)}button:disabled{opacity:.35;cursor:default}
+    select{min-width:0;flex:1}
+    .month-title{font-size:23px;font-weight:750}
+    .range{color:var(--muted);font-size:12px}
+    .week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+    .week div{text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:8px 0}
+    .day{min-height:62px;border:1px solid #1a3855;border-radius:12px;background:#0a1b2d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+    .day .monthday{font-size:17px;font-weight:750}.day .yearday{font-size:11px;color:var(--blue);font-variant-numeric:tabular-nums}
+    .day.today{background:var(--today);border-color:var(--blue);box-shadow:inset 0 0 0 1px #55b7ff55}
+    .day.selected{outline:2px solid #a9ddff;outline-offset:1px}
+    .day.empty{background:transparent;border:0;min-height:62px}
+    .legend{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;color:var(--muted);font-size:12px}
+    .switch{display:flex;align-items:center;gap:8px}.switch input{accent-color:#38aaff;width:18px;height:18px}
+    .detail{margin-top:14px;padding:15px 18px}.detail-label{font-size:12px;color:var(--muted)}.detail-date{font-size:20px;font-weight:750;margin-top:4px}.detail-year{color:var(--blue);font-weight:700}
+    footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+    @media(max-width:420px){main{padding:15px 11px 28px}.year-card,.calendar-card{padding:14px}.day{min-height:54px;border-radius:10px}.day .monthday{font-size:15px}.day .yearday{font-size:10px}.week,.days{gap:4px}h1{font-size:33px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><div class="brand">CDF <span>CALENDAR</span></div><div class="sub">Calendario de Doble Fecha</div></div>
+    <div class="pill">Versión 1.0</div>
+  </header>
+
+  <section class="year-card">
+    <div class="yearline"><h1 id="yearHeading">2027</h1><span class="pill" id="yearType">365 días · Año común</span></div>
+    <div class="sub">Cada fecha tiene dos numeraciones: mensual y anual.</div>
+  </section>
+
+  <div class="controls">
+    <button id="prev" aria-label="Mes anterior">‹</button>
+    <select id="monthSelect" aria-label="Seleccionar mes"></select>
+    <button id="next" aria-label="Mes siguiente">›</button>
+  </div>
+
+  <section class="calendar-card">
+    <div class="yearline" style="margin-bottom:12px">
+      <div class="month-title" id="monthTitle">Enero</div>
+      <div class="range" id="rangeLabel"></div>
+    </div>
+    <div class="week" aria-hidden="true">
+      <div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>
+    </div>
+    <div class="days" id="daysGrid"></div>
+    <div class="legend">
+      <span>Número azul = día del año</span>
+      <label class="switch"><input type="checkbox" id="showAnnual" checked> Mostrar día anual</label>
+    </div>
+  </section>
+
+  <section class="detail" aria-live="polite">
+    <div class="detail-label">FECHA SELECCIONADA</div>
+    <div class="detail-date" id="selectedDate">—</div>
+    <div class="detail-year" id="selectedAnnual">Día — del año</div>
+  </section>
+  <footer>CDF Calendar · El tiempo, en dos números.</footer>
+</main>
+<script>
+const names=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const today=new Date();
+let year=2027, month=0, selectedDay=1;
+const $=id=>document.getElementById(id);
+const leap=y=>(y%4===0&&y%100!==0)||y%400===0;
+const pad=n=>String(n).padStart(3,"0");
+function dayOfYear(y,m,d){let total=d;for(let i=0;i<m;i++)total+=new Date(y,i+1,0).getDate();return total}
+function render(){
+  const count=leap(year)?366:365;
+  $("yearHeading").textContent=year;
+  $("yearType").textContent=`${count} días · ${leap(year)?"Año bisiesto":"Año común"}`;
+  $("monthTitle").textContent=names[month];
+  $("monthSelect").value=month;
+  const first=new Date(year,month,1);
+  const offset=(first.getDay()+6)%7;
+  const length=new Date(year,month+1,0).getDate();
+  $("rangeLabel").textContent=`${pad(dayOfYear(year,month,1))}–${pad(dayOfYear(year,month,length))} del año`;
+  const grid=$("daysGrid");grid.innerHTML="";
+  for(let i=0;i<offset;i++){const blank=document.createElement("div");blank.className="day empty";grid.append(blank)}
+  for(let d=1;d<=length;d++){
+    const annual=dayOfYear(year,month,d);
+    const cell=document.createElement("button");
+    cell.className="day";
+    if(year===today.getFullYear()&&month===today.getMonth()&&d===today.getDate())cell.classList.add("today");
+    if(d===selectedDay)cell.classList.add("selected");
+    cell.setAttribute("aria-label",`${d} de ${names[month]}, día ${annual} del año`);
+    cell.innerHTML=`<span class="monthday">${d}</span>${$("showAnnual").checked?`<span class="yearday">${pad(annual)}</span>`:""}`;
+    cell.addEventListener("click",()=>{selectedDay=d;render()});
+    grid.append(cell);
+  }
+  $("selectedDate").textContent=`${selectedDay} de ${names[month]} de ${year}`;
+  $("selectedAnnual").textContent=`Día ${dayOfYear(year,month,selectedDay)} del año`;
+  $("prev").disabled=year===1&&month===0;
+  $("next").disabled=year===9999&&month===11;
+}
+for(let i=0;i<12;i++){const o=document.createElement("option");o.value=i;o.textContent=names[i];$("monthSelect").append(o)}
+$("monthSelect").addEventListener("change",e=>{month=Number(e.target.value);selectedDay=1;render()});
+$("prev").addEventListener("click",()=>{if(month===0){month=11;year--}else month--;selectedDay=1;render()});
+$("next").addEventListener("click",()=>{if(month===11){month=0;year++}else month++;selectedDay=1;render()});
+$("showAnnual").addEventListener("change",render);
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body>
+</html>
