@@ -1,27 +1,34 @@
-CDF Calendar v2.1
+CDF CALENDAR 3.0
+================
+Calendario de Doble Fecha.
 
-Archivos:
-- index.html: aplicación web.
-- manifest.webmanifest: configuración instalable (PWA).
-- sw.js: caché para uso sin conexión.
+CONTENIDO
+- index.html: aplicación y módulos de navegación.
+- manifest.webmanifest: configuración de instalación PWA.
+- sw.js: caché offline con identificador v3.0.
 - icon.svg: icono de la aplicación.
-- LEEME.txt: estas instrucciones.
 
-Publicación:
-Sube estos archivos a la raíz del repositorio GitHub y activa GitHub Pages desde la rama main y la carpeta /(root).
+NOVEDADES 3.0
+- Navegación: Inicio, Agenda, Estadísticas y Ajustes.
+- Creación, edición y eliminación de eventos.
+- Agenda cronológica de próximos eventos.
+- Estadísticas del año actual.
+- Exportación e importación de notas y eventos en JSON.
+- Solicitud opcional de permiso para notificaciones del navegador.
 
-Novedades v2.1:
-- Recuadro azul luminoso con pulso suave para identificar el día actual.
-- El calendario abre automáticamente en la fecha actual.
-- Los festivos oficiales se muestran en rojo.
-- El Día de las Velitas sigue identificado como celebración tradicional, no como festivo oficial.
+COMPATIBILIDAD Y DATOS
+- Conserva la clave localStorage cdfNotes de la versión 2.1.
+- Los eventos se guardan localmente en cdfEvents.
+- Las copias de seguridad deben guardarse en un lugar seguro.
+- Importar combina las notas y eventos existentes con los del archivo.
+- Los datos no se sincronizan automáticamente entre dispositivos.
+- Las notificaciones requieren permiso y soporte del navegador; no se garantiza su entrega con la aplicación cerrada.
 
-Funciones conservadas de v2.0:
-- Selector de año y navegación de meses.
-- Doble numeración mensual/anual.
-- Cálculo de años bisiestos.
-- Fechas festivas colombianas.
-- Notas por fecha guardadas localmente en el dispositivo.
+ACTUALIZACIÓN
+1. Conserva una copia del ZIP anterior.
+2. Descomprime este ZIP.
+3. Sube los cinco archivos a la raíz del repositorio GitHub Pages.
+4. Confirma los cambios (Commit changes).
+5. Abre o actualiza la aplicación. Si queda la versión anterior en caché, cierra y vuelve a abrirla.
 
-Importante:
-Las notas se guardan en el almacenamiento local del navegador/dispositivo. Si borras los datos del navegador o cambias de dispositivo, pueden perderse. Los festivos se calculan automáticamente; revisa calendarios oficiales para cambios excepcionales.
+CDF Calendar · El tiempo, con dos números.
