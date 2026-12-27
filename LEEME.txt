@@ -1,14 +1,14 @@
-CDF CALENDAR 3.0
+CDF CALENDAR 3.0.1
 ================
 Calendario de Doble Fecha.
 
 CONTENIDO
 - index.html: aplicación y módulos de navegación.
 - manifest.webmanifest: configuración de instalación PWA.
-- sw.js: caché offline con identificador v3.0.
+- sw.js: caché offline con identificador v3.0.1.
 - icon.svg: icono de la aplicación.
 
-NOVEDADES 3.0
+NOVEDADES 3.0.1
 - Navegación: Inicio, Agenda, Estadísticas y Ajustes.
 - Creación, edición y eliminación de eventos.
 - Agenda cronológica de próximos eventos.
