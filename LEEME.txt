@@ -1,20 +1,26 @@
-CDF Calendar v2.0
+CDF Calendar v2.1
 
 Archivos:
 - index.html: aplicación web.
 - manifest.webmanifest: configuración instalable (PWA).
 - sw.js: caché para uso sin conexión.
-- icon.svg: icono.
+- icon.svg: icono de la aplicación.
 - LEEME.txt: estas instrucciones.
 
 Publicación:
 Sube estos archivos a la raíz del repositorio GitHub y activa GitHub Pages desde la rama main y la carpeta /(root).
 
-Funciones v2:
+Novedades v2.1:
+- Recuadro azul luminoso con pulso suave para identificar el día actual.
+- El calendario abre automáticamente en la fecha actual.
+- Los festivos oficiales se muestran en rojo.
+- El Día de las Velitas sigue identificado como celebración tradicional, no como festivo oficial.
+
+Funciones conservadas de v2.0:
 - Selector de año y navegación de meses.
 - Doble numeración mensual/anual.
 - Cálculo de años bisiestos.
-- Fechas festivas colombianas y Día de las Velitas (7 de diciembre).
+- Fechas festivas colombianas.
 - Notas por fecha guardadas localmente en el dispositivo.
 
 Importante:
