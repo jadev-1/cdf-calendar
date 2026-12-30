@@ -1,34 +1,31 @@
-CDF CALENDAR 3.0.1
+CDF CALENDAR 3.1
 ================
 Calendario de Doble Fecha.
 
-CONTENIDO
-- index.html: aplicación y módulos de navegación.
-- manifest.webmanifest: configuración de instalación PWA.
-- sw.js: caché offline con identificador v3.0.1.
-- icon.svg: icono de la aplicación.
+NOVEDADES 3.1
+- Estación del año visible según el mes seleccionado.
+- Efectos animados suaves: pétalos en primavera, destellos solares en verano, hojas en otoño y copos en invierno.
+- Guía permanente con las cuatro estaciones y los meses correspondientes.
+- Se respeta la preferencia del dispositivo para reducir movimiento.
+- Se conserva el diseño azul oscuro y todas las funciones de la versión 3.0.1.
 
-NOVEDADES 3.0.1
-- Navegación: Inicio, Agenda, Estadísticas y Ajustes.
-- Creación, edición y eliminación de eventos.
-- Agenda cronológica de próximos eventos.
-- Estadísticas del año actual.
-- Exportación e importación de notas y eventos en JSON.
-- Solicitud opcional de permiso para notificaciones del navegador.
+ESTACIONES MOSTRADAS
+- Primavera: marzo, abril y mayo.
+- Verano: junio, julio y agosto.
+- Otoño: septiembre, octubre y noviembre.
+- Invierno: diciembre, enero y febrero.
+Nota: es la clasificación tradicional del hemisferio norte. Colombia no tiene cuatro estaciones térmicas; sus temporadas climáticas son principalmente lluviosas y secas.
 
 COMPATIBILIDAD Y DATOS
-- Conserva la clave localStorage cdfNotes de la versión 2.1.
-- Los eventos se guardan localmente en cdfEvents.
-- Las copias de seguridad deben guardarse en un lugar seguro.
-- Importar combina las notas y eventos existentes con los del archivo.
-- Los datos no se sincronizan automáticamente entre dispositivos.
-- Las notificaciones requieren permiso y soporte del navegador; no se garantiza su entrega con la aplicación cerrada.
+- Conserva las claves locales cdfNotes y cdfEvents.
+- No borres los datos del navegador: las notas y eventos se guardan localmente.
+- Exporta una copia de seguridad periódicamente.
 
 ACTUALIZACIÓN
 1. Conserva una copia del ZIP anterior.
 2. Descomprime este ZIP.
-3. Sube los cinco archivos a la raíz del repositorio GitHub Pages.
+3. Sube los cinco archivos a la raíz del repositorio GitHub Pages, reemplazando los anteriores.
 4. Confirma los cambios (Commit changes).
-5. Abre o actualiza la aplicación. Si queda la versión anterior en caché, cierra y vuelve a abrirla.
+5. Abre https://jadev-1.github.io/cdf-calendar/?v=3.1 y luego abre la aplicación instalada.
 
 CDF Calendar · El tiempo, con dos números.
