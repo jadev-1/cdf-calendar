@@ -1,4 +1,4 @@
-const CACHE='cdf-calendar-v3-1-1';
+const CACHE='cdf-calendar-v3-1-2';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
