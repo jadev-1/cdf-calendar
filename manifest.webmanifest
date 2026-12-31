@@ -2,7 +2,7 @@
   "name": "CDF Calendar",
   "short_name": "CDF Calendar",
   "description": "Calendario de Doble Fecha",
-  "start_url": "./?v=3.1",
+  "start_url": "./?v=3.1.1",
   "scope": "./",
   "display": "standalone",
   "background_color": "#061326",

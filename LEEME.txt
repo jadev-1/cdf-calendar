@@ -1,8 +1,8 @@
-CDF CALENDAR 3.1
+CDF CALENDAR 3.1.1
 ================
 Calendario de Doble Fecha.
 
-NOVEDADES 3.1
+NOVEDADES 3.1.1
 - Estación del año visible según el mes seleccionado.
 - Efectos animados suaves: pétalos en primavera, destellos solares en verano, hojas en otoño y copos en invierno.
 - Guía permanente con las cuatro estaciones y los meses correspondientes.
@@ -26,6 +26,6 @@ ACTUALIZACIÓN
 2. Descomprime este ZIP.
 3. Sube los cinco archivos a la raíz del repositorio GitHub Pages, reemplazando los anteriores.
 4. Confirma los cambios (Commit changes).
-5. Abre https://jadev-1.github.io/cdf-calendar/?v=3.1 y luego abre la aplicación instalada.
+5. Abre https://jadev-1.github.io/cdf-calendar/?v=3.1.1 y luego abre la aplicación instalada.
 
 CDF Calendar · El tiempo, con dos números.
